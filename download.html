@@ -1,0 +1,354 @@
+<html class="dark"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4b2bee",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#050508",
+                        "surface-dark": "#111019",
+                        "border-dark": "#242231",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Space Grotesk', sans-serif; }#menu-toggle:checked ~ #sidebar-overlay {
+            @apply opacity-100 pointer-events-auto;
+        }
+        #menu-toggle:checked ~ #sidebar {
+            @apply translate-x-0;
+        }
+        .api-card:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s ease;
+        }
+        .btn-hover-scale {
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-hover-scale:hover {
+            transform: scale(1.05);
+        }
+        .toast-trigger:active ~ #copied-toast {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<input class="hidden peer" id="menu-toggle" type="checkbox"/>
+<label class="fixed inset-0 bg-black/60 z-40 lg:hidden opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm" for="menu-toggle" id="sidebar-overlay"></label>
+<aside class="fixed top-0 left-0 bottom-0 w-72 bg-white dark:bg-surface-dark border-r border-slate-200 dark:border-border-dark z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
+<div class="flex flex-col h-full">
+<div class="p-6 border-b border-slate-200 dark:border-border-dark flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">terminal</span>
+<h1 class="text-lg font-bold tracking-tight">DevAPI Hub</h1>
+</div>
+<label class="lg:hidden p-1" for="menu-toggle">
+<span class="material-symbols-outlined text-slate-400">close</span>
+</label>
+</div>
+<nav class="flex-1 overflow-y-auto p-4 space-y-1 no-scrollbar">
+<p class="px-3 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">Market Categories</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-semibold" href="#">
+<span class="material-symbols-outlined text-xl">dataset</span>
+<span class="text-sm">Metadata</span>
+<div class="ml-auto size-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-background-dark text-slate-600 dark:text-slate-400 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">tv_gen</span>
+<span class="text-sm">Video/IPTV</span>
+<div class="ml-auto size-1.5 rounded-full bg-green-500"></div>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-background-dark text-slate-600 dark:text-slate-400 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">subtitles</span>
+<span class="text-sm">Subtitles</span>
+<div class="ml-auto size-1.5 rounded-full bg-blue-500"></div>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-background-dark text-slate-600 dark:text-slate-400 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">star</span>
+<span class="text-sm">Niche &amp; Specialty</span>
+<div class="ml-auto size-1.5 rounded-full bg-blue-500"></div>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-background-dark text-slate-600 dark:text-slate-400 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">share</span>
+<span class="text-sm">Torrent/P2P</span>
+<div class="ml-auto size-1.5 rounded-full bg-yellow-500"></div>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-background-dark text-slate-600 dark:text-slate-400 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">code_off</span>
+<span class="text-sm">Gray Market: Embeds</span>
+<div class="ml-auto size-1.5 rounded-full bg-yellow-500"></div>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-background-dark text-slate-600 dark:text-slate-400 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">cloud</span>
+<span class="text-sm">Video Infrastructure</span>
+<div class="ml-auto size-1.5 rounded-full bg-red-500"></div>
+</a>
+<div class="pt-4 mt-4 border-t border-slate-200 dark:border-border-dark">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-background-dark text-slate-600 dark:text-slate-400 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">bookmarks</span>
+<span class="text-sm">Saved Bookmarks</span>
+</a>
+</div>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-border-dark">
+<div class="bg-slate-50 dark:bg-background-dark rounded-xl p-3 flex items-center gap-3 border border-slate-200 dark:border-border-dark">
+<div class="size-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center">
+<span class="text-primary font-bold text-[10px]">JD</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold truncate">Developer</p>
+<p class="text-[10px] text-slate-500 truncate">Pro Account</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">settings</span>
+</div>
+</div>
+</div>
+</aside>
+<div class="lg:ml-72 flex-1 min-h-screen">
+<header class="sticky top-0 z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-border-dark px-4 lg:px-8 py-4">
+<div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<label class="lg:hidden p-2 -ml-2 text-slate-600 dark:text-slate-400 cursor-pointer" for="menu-toggle">
+<span class="material-symbols-outlined">menu</span>
+</label>
+<div class="relative flex-1 min-w-[300px] hidden sm:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-slate-400 text-xl">search</span>
+</span>
+<input class="w-full bg-slate-100 dark:bg-surface-dark border-none focus:ring-1 focus:ring-primary rounded-xl py-2 pl-10 pr-4 placeholder:text-slate-500 text-sm transition-all" placeholder="Search APIs, documentation..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="btn-hover-scale p-2 rounded-lg bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-border-dark">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400 text-xl">notifications</span>
+</button>
+<button class="hidden lg:flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-bold transition-all btn-hover-scale">
+<span class="material-symbols-outlined text-sm">add</span>
+                        Submit API
+                    </button>
+</div>
+</div>
+<div class="mt-4 sm:hidden">
+<label class="relative block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="material-symbols-outlined text-slate-400 text-xl">search</span>
+</span>
+<input class="w-full bg-slate-100 dark:bg-surface-dark border-none focus:ring-1 focus:ring-primary rounded-xl py-2.5 pl-10 pr-4 placeholder:text-slate-500 text-sm" placeholder="Search..." type="text"/>
+</label>
+</div>
+</header>
+<main class="p-4 lg:p-8 max-w-7xl mx-auto space-y-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold tracking-tight">API Directory</h2>
+<p class="text-sm text-slate-500">Discover and integrate world-class video &amp; streaming services.</p>
+</div>
+<div class="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-slate-400">
+<span class="text-primary">12 RESULTS FOUND</span>
+<div class="h-4 w-px bg-slate-200 dark:bg-border-dark"></div>
+<button class="flex items-center gap-1 hover:text-primary transition-colors">
+                        SORT: NEWEST <span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<div class="api-card group bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark p-5 shadow-sm hover:shadow-xl transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-green-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-500">dataset</span>
+</div>
+<div>
+<h3 class="font-bold text-base">TMDB v3 Core</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<div class="size-1.5 rounded-full bg-green-500 animate-pulse"></div>
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">Operational</span>
+</div>
+</div>
+</div>
+<span class="text-[9px] font-black px-2 py-0.5 rounded bg-slate-100 dark:bg-background-dark text-slate-500 border border-slate-200 dark:border-border-dark">PUBLIC</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 h-12 overflow-hidden line-clamp-2">
+                        Community maintained movie and TV database. High-performance REST API with deep global metadata coverage.
+                    </p>
+<div class="flex items-center justify-between">
+<div class="flex gap-2">
+<button class="btn-hover-scale size-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary/50 text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">bookmark</span>
+</button>
+<button class="toast-trigger btn-hover-scale size-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary/50 text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">content_copy</span>
+</button>
+</div>
+<a class="btn-hover-scale flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold shadow-lg shadow-primary/20" href="https://www.google.com/search?q=TMDB+v3+API+documentation" target="_blank">
+<span class="material-symbols-outlined text-sm">search</span>
+                            Explore
+                        </a>
+</div>
+</div>
+<div class="api-card group bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark p-5 shadow-sm hover:shadow-xl transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-500">subtitles</span>
+</div>
+<div>
+<h3 class="font-bold text-base">OpenSubtitles v2</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<div class="size-1.5 rounded-full bg-blue-500"></div>
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">Specialty</span>
+</div>
+</div>
+</div>
+<span class="text-[9px] font-black px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20">PARTNER</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 h-12 overflow-hidden line-clamp-2">
+                        Massive repository for multi-language subtitles. Offers hash-based lookup and direct download endpoints.
+                    </p>
+<div class="flex items-center justify-between">
+<div class="flex gap-2">
+<button class="btn-hover-scale size-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary/50 text-primary transition-all">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1">bookmark</span>
+</button>
+<button class="toast-trigger btn-hover-scale size-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary/50 text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">content_copy</span>
+</button>
+</div>
+<a class="btn-hover-scale flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold shadow-lg shadow-primary/20" href="https://www.google.com/search?q=OpenSubtitles+v2+API+documentation" target="_blank">
+<span class="material-symbols-outlined text-sm">search</span>
+                            Explore
+                        </a>
+</div>
+</div>
+<div class="api-card group bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark p-5 shadow-sm hover:shadow-xl transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-yellow-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-yellow-500">code_off</span>
+</div>
+<div>
+<h3 class="font-bold text-base">Vidsrc.to API</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<div class="size-1.5 rounded-full bg-yellow-500"></div>
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">Caution</span>
+</div>
+</div>
+</div>
+<span class="text-[9px] font-black px-2 py-0.5 rounded bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">RESTRICTED</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 h-12 overflow-hidden line-clamp-2">
+                        Dynamic player embedding system. Supports direct linking via IDs with ad-free proxying capabilities.
+                    </p>
+<div class="flex items-center justify-between">
+<div class="flex gap-2">
+<button class="btn-hover-scale size-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary/50 text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">bookmark</span>
+</button>
+<button class="toast-trigger btn-hover-scale size-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary/50 text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">content_copy</span>
+</button>
+</div>
+<a class="btn-hover-scale flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold shadow-lg shadow-primary/20" href="https://www.google.com/search?q=Vidsrc.to+API+documentation" target="_blank">
+<span class="material-symbols-outlined text-sm">search</span>
+                            Explore
+                        </a>
+</div>
+</div>
+<div class="api-card group bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark p-5 shadow-sm hover:shadow-xl transition-all opacity-90">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-red-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-red-500">cloud</span>
+</div>
+<div>
+<h3 class="font-bold text-base">Z-Library SDK</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<div class="size-1.5 rounded-full bg-red-500"></div>
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">Unstable</span>
+</div>
+</div>
+</div>
+<span class="text-[9px] font-black px-2 py-0.5 rounded bg-red-500/10 text-red-500 border border-red-500/20">EXPERIMENTAL</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 h-12 overflow-hidden line-clamp-2">
+                        API access to shadow libraries. High risk of domain seizure and endpoint deprecation.
+                    </p>
+<div class="flex items-center justify-between">
+<div class="flex gap-2">
+<button class="btn-hover-scale size-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary/50 text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">bookmark</span>
+</button>
+<button class="toast-trigger btn-hover-scale size-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary/50 text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">content_copy</span>
+</button>
+</div>
+<a class="btn-hover-scale flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold shadow-lg shadow-primary/20" href="https://www.google.com/search?q=Z-Library+API+documentation" target="_blank">
+<span class="material-symbols-outlined text-sm">search</span>
+                            Explore
+                        </a>
+</div>
+</div>
+<div class="api-card group bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark p-5 shadow-sm hover:shadow-xl transition-all">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">tv_gen</span>
+</div>
+<div>
+<h3 class="font-bold text-base">M3U Engine</h3>
+<div class="flex items-center gap-1.5 mt-0.5">
+<div class="size-1.5 rounded-full bg-green-500"></div>
+<span class="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">Stable</span>
+</div>
+</div>
+</div>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 h-12 overflow-hidden line-clamp-2">
+                        Enterprise-grade M3U playlist processing and stream verification API for OTT platforms.
+                    </p>
+<div class="flex items-center justify-between">
+<div class="flex gap-2">
+<button class="btn-hover-scale size-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary/50 text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">bookmark</span>
+</button>
+<button class="toast-trigger btn-hover-scale size-9 flex items-center justify-center rounded-lg border border-slate-200 dark:border-border-dark hover:border-primary/50 text-slate-400 hover:text-primary transition-all">
+<span class="material-symbols-outlined text-xl">content_copy</span>
+</button>
+</div>
+<a class="btn-hover-scale flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold shadow-lg shadow-primary/20" href="https://www.google.com/search?q=M3U+Engine+API+documentation" target="_blank">
+<span class="material-symbols-outlined text-sm">search</span>
+                            Explore
+                        </a>
+</div>
+</div>
+</div>
+</main>
+</div>
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3 rounded-xl text-xs font-bold shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300 z-[100] border border-white/10 dark:border-black/10" id="copied-toast">
+<span class="material-symbols-outlined text-green-500 text-lg">check_circle</span>
+        API Endpoint copied to clipboard
+    </div>
+
+</body></html>
